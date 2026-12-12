@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Neko Planner Panel</title>
+  <style>
+    :root {
+      --background: #141624;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --border: rgba(148, 163, 184, 0.28);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --border: rgba(100, 116, 139, 0.26);
+      }
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #gemini-neko-pet-root {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="np-panel-body">
+  <div id="gemini-neko-pet-root"></div>
+  <script>
+    window.__NEKO_PLANNER_PANEL_MODE__ = true;
+  </script>
+  <script src="./preload_planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Neko Pet</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .np-pet-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #np-pet-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .gn-avatar-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.13s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform;
+    }
+    .gn-avatar-btn.is-pressed {
+      transform: scale(1.06, 0.91);
+    }
+    #np-pet-wrap.is-dragging .gn-avatar-btn {
+      cursor: grabbing;
+    }
+    .gn-avatar-anim {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      pointer-events: none;
+      will-change: transform;
+      animation: gnPetFloat 4.6s ease-in-out infinite;
+    }
+    #np-pet-wrap[data-pose="eat"] .gn-avatar-anim {
+      animation: gnPetEat 0.68s ease-in-out infinite;
+    }
+    #np-pet-wrap[data-pose="xd"] .gn-avatar-anim {
+      animation: gnPetPoke 0.34s ease-out;
+    }
+    #np-pet-wrap[data-pose="grin"] .gn-avatar-anim {
+      animation: gnPetGrin 0.54s ease-in-out infinite;
+    }
+    #np-pet-wrap[data-pose="wait"] .gn-avatar-anim {
+      animation: gnPetWait 0.9s ease-in-out infinite;
+    }
+    @keyframes gnPetFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -2.5px, 0); }
+    }
+    @keyframes gnPetEat {
+      0%, 100% { transform: translate3d(0, 0px, 0) scale(1, 1); }
+      40% { transform: translate3d(0, 1px, 0) scale(1.02, 0.98); }
+      75% { transform: translate3d(0, -2px, 0) scale(0.99, 1.02); }
+    }
+    @keyframes gnPetPoke {
+      0% { transform: scale(1.05, 0.93) rotate(-2deg); }
+      45% { transform: scale(0.96, 1.04) rotate(2deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+    @keyframes gnPetGrin {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(-1deg); }
+      50% { transform: translate3d(0, -3.5px, 0) rotate(1.5deg); }
+    }
+    @keyframes gnPetWait {
+      0%, 100% { transform: translate3d(0, 0px, 0) rotate(0deg); }
+      25% { transform: translate3d(0, -3.5px, 0) rotate(-1.6deg); }
+      75% { transform: translate3d(0, -2.5px, 0) rotate(1.6deg); }
+    }
+    .gn-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom right;
+      opacity: 0;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .gn-frame.is-active {
+      opacity: 1;
+    }
+
+    /* Compact Pomodoro badge floating flush at bottom edge inside petWin — zero extra air-wall! */
+    #np-pet-badge {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 21px;
+      max-width: calc(100% - 4px);
+      padding: 0 7px;
+      border-radius: 999px;
+      background: rgba(20, 22, 36, 0.92);
+      color: #f8fafc;
+      border: 1.5px solid rgba(139, 92, 246, 0.72);
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-sizing: border-box;
+      z-index: 20;
+    }
+    #np-pet-badge.is-visible {
+      display: inline-flex;
+    }
+    #np-pet-badge.is-break {
+      border-color: rgba(16, 185, 129, 0.72);
+    }
+    #np-pet-badge.is-paused {
+      border-color: rgba(245, 158, 11, 0.72);
+    }
+    .np-b-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f43f5e;
+      flex-shrink: 0;
+    }
+    #np-pet-badge.is-break .np-b-dot { background: #10b981; }
+    #np-pet-badge.is-paused .np-b-dot { background: #f59e0b; }
+    .np-b-time {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .np-b-btn {
+      border: 0;
+      background: rgba(139, 92, 246, 0.25);
+      color: #fff;
+      border-radius: 999px;
+      width: 15px;
+      height: 15px;
+      font-size: 8.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .np-ov-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 900;
+      z-index: 99;
+      will-change: transform, opacity;
+      animation: npPetSpark 0.82s ease-out forwards;
+    }
+    @keyframes npPetSpark {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate3d(0, -24px, 0) scale(1.18); }
+    }
+  </style>
+</head>
+<body>
+  <div class="np-pet-stage">
+    <div id="np-pet-wrap" data-pose="idle">
+      <div class="gn-avatar-btn" role="button" aria-label="Gemini 猫娘桌宠">
+        <div class="gn-avatar-anim">
+          <img class="gn-frame is-active" data-frame="idle" alt="" draggable="false" />
+          <img class="gn-frame" data-frame="eat" alt="" draggable="false" />
+          <img class="gn-frame" data-frame="grin" alt="" draggable="false" />
+          <img class="gn-frame" data-frame="xd" alt="" draggable="false" />
+          <img class="gn-frame" data-frame="wait" alt="" draggable="false" />
+        </div>
+      </div>
+    </div>
+    <div id="np-pet-badge" title="点击打开日程番茄钟"></div>
+  </div>
+  <script src="./pet.js"></script>
+</body>
+</html>

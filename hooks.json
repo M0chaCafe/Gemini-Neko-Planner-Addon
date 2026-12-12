@@ -1,0 +1,18 @@
+{
+  "neko-planner-chat-autosync": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node hooks/pre_invocation.cjs",
+        "timeout": 8
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node hooks/post_stop_sync.cjs",
+        "timeout": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+@echo off
+chcp 65001 >nul
+setlocal
+cd /d "%~dp0"
+
+echo ============================================================
+echo   猫娘日程与番茄钟拓展包 (neko-planner-addon) 一键安装
+echo ============================================================
+echo.
+
+where node >nul 2>nul
+if errorlevel 1 (
+  echo [错误] 未检测到 Node.js，请先安装 Node.js 18+ 后重试。
+  pause
+  exit /b 1
+)
+
+node setup.cjs --kill --relaunch
+if errorlevel 1 (
+  echo.
+  echo [提示] 安装未完成，请查看上方日志信息。
+  pause
+  exit /b 1
+)
+
+echo.
+echo [完成] 安装成功！Antigravity 已自动重新启动。
+pause
+endlocal

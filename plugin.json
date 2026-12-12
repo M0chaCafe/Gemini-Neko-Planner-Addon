@@ -1,0 +1,19 @@
+{
+  "name": "neko-planner-addon",
+  "displayName": "猫娘日程与番茄钟拓展包 · Neko Planner & Pomodoro Add-on",
+  "version": "1.0.0",
+  "author": {
+    "name": "M0chaCafe",
+    "url": "https://github.com/M0chaCafe"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/M0chaCafe/Gemini-Neko-Planner-Addon.git"
+  },
+  "description": "面向 Gemini 猫娘观察台（antigravity-observer）的独立功能拓展包：支持通过 Antigravity 对话 Skill 或外部 LLM API 将计划书/提示词智能拆解为可执行任务块与多任务聚合排程，结合番茄钟定时/无定时备忘录双模式，将桌宠左键气泡升级为双 Tab 对话框（日程番茄钟 + 原版额度/台词），并在专注时展示桌宠迷你倒计时角标与到点提醒。",
+  "suggestedPrompts": [
+    "帮我制定学习计划并同步到桌宠番茄钟：两周内复习高等数学，同时每天背英语单词，节奏中等",
+    "把这份计划书拆解成番茄钟任务块并推送到猫娘日程里",
+    "查看我今天的桌宠日程安排和番茄钟进度"
+  ]
+}

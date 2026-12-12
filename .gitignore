@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.bak
+*.staged
+.DS_Store
+Thumbs.db
+planner_data.json
+planner_config.json
